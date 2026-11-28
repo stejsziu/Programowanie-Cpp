@@ -46,9 +46,18 @@ struct S<double> {
 };
 
 template<typename T>
-T iloczyn(const T& a, const T& b)
-{ return a * b; }
+T iloczyn(const T* tablica, int length) {
+    T iloczynek = 1;
+    for(int i = 0; i < length; i++)
+        iloczynek = iloczynek * tablica[i];
 
+    return iloczynek;
+}
+
+template<typename T>
+auto sumaPary(Para<T>& jednapara){
+    return jednapara.suma();
+}
 
 int main() {
     Para<double> sumeczka{1,3};
@@ -67,7 +76,11 @@ int main() {
     s1.print();
     s2.print();
 
-    iloczyn(double, 1, 3);
+    const int n = 3;
+    double tab[n] = {1., 2., 3.};
+    std::cout << iloczyn<double>(tab, n) << std::endl;
+
+    std::cout << sumaPary(sumeczka) << std::endl;
 
     // TablicaPar<double, 0> tabliczka_ale_zla; // zle
     return 0;
